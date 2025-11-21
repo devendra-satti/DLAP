@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Literacy Awareness Program</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            background: #eef1f6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0d6efd, #1c4fd8);
+            color: white;
+            padding: 35px 10px;
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.25);
+            position: relative;
+        }
+
+        /* Language Switch Button */
+        .lang-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #0d6efd;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+
+        ul li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        /* Posters Grid */
+        .posters {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .poster-frame {
+            padding: 10px;
+            border-radius: 12px;
+            background: #fdfdfd;
+            border: 2px solid #dce3f3;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .poster-frame:hover {
+            transform: scale(1.05);
+            border-color: #0d6efd;
+        }
+
+        .poster-frame img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        @media (min-width: 700px) {
+            .posters { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #0d6efd;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.25);
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #084dbf; }
+
+        /* Volunteer Section */
+        .volunteer-box {
+            background: #f8faff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #bbb;
+            padding: 18px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <span id="titleText">Digital Literacy Awareness Program</span>
+        <button class="lang-btn" onclick="switchLang()">తెలుగు</button>
+    </header>
+
+    <div class="container">
+
+        <!-- Cyber Rules -->
+        <div class="card">
+            <h2 id="rulesHeading">Cyber Awareness Guidelines</h2>
+            <ul id="rulesList">
+                <li>✔ Never share your OTP, passwords, or bank details with anyone.</li>
+                <li>✔ Avoid clicking unknown links or downloading unsafe files.</li>
+                <li>✔ Use strong passwords and enable two-factor authentication.</li>
+                <li>✔ Do not use public Wi-Fi for sensitive transactions.</li>
+                <li>✔ Keep your device updated and protected by antivirus.</li>
+            </ul>
+        </div>
+
+        <!-- Posters -->
+        <div class="card">
+            <h2 id="posterHeading">Awareness Posters</h2>
+            <div class="posters">
+                <div class="poster-frame">
+                    <img src="poster1.jpg" alt="Poster 1">
+                </div>
+                <div class="poster-frame">
+                    <img src="poster2.png" alt="Poster 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- Volunteer Section -->
+        <div class="card">
+            <h2 id="volunteerHeading">Volunteer Details</h2>
+            <div class="volunteer-box">
+                <p><strong>Name:</strong> Devendra Adi Reddy Satti</p>
+                <p><strong>Role:</strong> Digital Literacy Volunteer</p>
+                <p><strong>Location:</strong> Local Community Outreach</p>
+            </div>
+        </div>
+
+        <!-- Google Form -->
+        <div class="card" style="text-align: center;">
+            <a href="https://forms.gle/S6D3uGzQuZz9SJRP7" target="_blank" class="btn" id="formButton">
+                Fill the Digital Literacy Survey
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="footerText">© 2025 Digital Literacy Awareness</footer>
+
+    <!-- Language Switch Script -->
+    <script>
+        let isEnglish = true;
+
+        function switchLang() {
+            isEnglish = !isEnglish;
+
+            if (!isEnglish) {
+                document.getElementById("titleText").innerText = "డిజిటల్ అక్షరాస్యత అవగాహన కార్యక్రమం";
+                document.getElementById("rulesHeading").innerText = "సైబర్ అవగాహన సూచనలు";
+                document.getElementById("posterHeading").innerText = "అవగాహన పోస్టర్లు";
+                document.getElementById("volunteerHeading").innerText = "వాలంటీర్ వివరాలు";
+                document.getElementById("formButton").innerText = "డిజిటల్ లిటరసీ సర్వే నింపండి";
+                document.getElementById("footerText").innerText = "© 2025 డిజిటల్ అక్షరాస్యత | కమ్యూనిటీ కోసం రూపొందించబడింది";
+
+                document.getElementById("rulesList").innerHTML = `
+                    <li>✔ OTP, పాస్‌వర్డ్‌లు, బ్యాంక్ వివరాలు ఎవరికీ పంచుకోవద్దు.</li>
+                    <li>✔ తెలియని లింకులు క్లిక్ చేయవద్దు, హానికరమైన ఫైళ్లను డౌన్‌లోడ్ చేయవద్దు.</li>
+                    <li>✔ బలమైన పాస్‌వర్డ్‌లు ఉపయోగించి రెండు దశల ధృవీకరణను ప్రారంభించండి.</li>
+                    <li>✔ సున్నితమైన లావాదేవీల కోసం పబ్లిక్ వైఫై ఉపయోగించవద్దు.</li>
+                    <li>✔ మీ పరికరాన్ని అప్‌డేట్ చేయండి, యాంటీవైరస్‌ను ఉపయోగించండి.</li>
+                `;
+
+                document.querySelector(".lang-btn").innerText = "English";
+            }
+            else {
+                document.getElementById("titleText").innerText = "Digital Literacy Awareness Program";
+                document.getElementById("rulesHeading").innerText = "Cyber Awareness Guidelines";
+                document.getElementById("posterHeading").innerText = "Awareness Posters";
+                document.getElementById("volunteerHeading").innerText = "Volunteer Details";
+                document.getElementById("formButton").innerText = "Fill the Digital Literacy Survey";
+                document.getElementById("footerText").innerText = "© 2025 Digital Literacy Awareness | Designed for Community Welfare";
+
+                document.getElementById("rulesList").innerHTML = `
+                    <li>✔ Never share your OTP, passwords, or bank details with anyone.</li>
+                    <li>✔ Avoid clicking unknown links or downloading unsafe files.</li>
+                    <li>✔ Use strong passwords and enable two-factor authentication.</li>
+                    <li>✔ Do not use public Wi-Fi for sensitive transactions.</li>
+                    <li>✔ Keep your device updated and protected by antivirus.</li>
+                `;
+
+                document.querySelector(".lang-btn").innerText = "తెలుగు";
+            }
+        }
+    </script>
+
+</body>
+</html>
